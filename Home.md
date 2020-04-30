@@ -1,5 +1,3 @@
-RaspberryPiJavaDemo wiki!
-
 # Raspberry Pi Java Demo Project
 
 ## The Plan
