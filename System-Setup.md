@@ -59,3 +59,7 @@ https://www.raspberrypi-spy.co.uk/2019/02/setting-up-ssh-keys-on-the-raspberry-p
 
 If you have Windows laptop, you can enable ssh agent. You do not need WinSCP, as you can use ssh/scp. In case of Linux laptop, ssh should be installed and enabled. Just make sure you have right keys in right place with right access permissions. 
 
+## 2. Conclusion
+
+If all is well, you should have by now laptop connected to your Pi, using ssh and no need for password login.
+If this is the case, read on next Chapter [Software Development](software-development)
