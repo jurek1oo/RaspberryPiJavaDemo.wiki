@@ -27,8 +27,35 @@ Select and install IDE of your choice on the Linux. Check installed Java version
 
 ## 2. Raspberry Pi 3
 
+### 2.1 Pi System Install
+
+Download the latest version and install:
+
+https://www.raspberrypi.org/documentation/installation/installing-images/linux.md
+
+I have used Raspbian.
+
+### 2.2 Java
+
 You need Java installed on your Pi. As I have mentioned in 1.1 I have installed OpenJDK 13 on Pi.
+How to install Java link: 
+https://pimylifeup.com/raspberry-pi-java/
 
 Check Java version of your system with:
-
 ##### java -version
+
+### 2.2 ssh
+
+You need to enable ssh/scp.
+Link: https://www.raspberrypi.org/documentation/remote-access/ssh/
+
+You need to generate private/public keys for password-less access to your PI, from the development laptop.
+https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md
+
+On your laptop side you need to configure the password-less access to your PI. Depending on operating system, the setup will be different. You will find advice here:
+https://pimylifeup.com/raspberry-pi-ssh-keys/
+or:
+https://www.raspberrypi-spy.co.uk/2019/02/setting-up-ssh-keys-on-the-raspberry-pi/
+
+If you have Windows laptop, you can enable ssh agent. You do not need WinSCP, as you can use ssh/scp. In case of Linux laptop, ssh should be installed and enabled. Just make sure you have right keys in right place with right access permissions. 
+
