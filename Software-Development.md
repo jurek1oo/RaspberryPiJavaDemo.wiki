@@ -22,3 +22,15 @@ On your Pi create a project directory:
 \home\pi\pidemo\dist
 \home\pi\pidemo\log
 ```
+Where main \home\pi\pidemo has the following scripts:
+```
+cleanupbefore.sh
+killprocess.sh
+startpidemo.sh
+```
+The cleanupbefore.sh removes old jar and log file. killprocess.sh will terminate pideo all processes on pi.
+startpidemo.sh will start new pidemo process from freshly downloaded jar. 
+Copy those scripts from project /script directory to pidemo diretory on Pi.
+
+
+
