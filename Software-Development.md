@@ -28,9 +28,12 @@ cleanupbefore.sh
 killprocess.sh
 startpidemo.sh
 ```
-The cleanupbefore.sh removes old jar and log file. killprocess.sh will terminate pideo all processes on pi.
-startpidemo.sh will start new pidemo process from freshly downloaded jar. 
-Copy those scripts from project /script directory to pidemo diretory on Pi.
+The cleanupbefore.sh removes old jar and log file. killprocess.sh will terminate all pidemo processes on Pi.
+startpidemo.sh will start new pidemo process from a freshly downloaded jar. 
+Copy those scripts from the laptop project/script directory to pidemo directory on Pi.
+
+## 3. [The Pom.xml](The-pom.xml)
+
 
 
 
