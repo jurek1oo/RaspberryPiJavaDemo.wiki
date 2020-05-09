@@ -33,7 +33,7 @@ The compile and build of the executable jar is done with a standard plugin:
                 </executions>
             </plugin>
 ```
-The pom is using plugin to read [build.properties](build-properties) file to find your system specific properties. The ${basedir} is your pidemo project directory name.
+The pom is using the following plugin to read [build.properties](build-properties) file to find your system specific properties. The ${basedir} is your pidemo project directory name, where the pom.xml file is.
 ```
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -54,7 +54,7 @@ The pom is using plugin to read [build.properties](build-properties) file to fin
                 </executions>
             </plugin>
 ```
-The following pom plugin is detecting the type of system you use on the laptop and selects correct operating system script to run.
+The following pom plugin is detecting the type of operating system your laptop use and selects the correct script to run.
 ```
     <profiles>
         <profile>
@@ -85,6 +85,8 @@ The following pom plugin is detecting the type of system you use on the laptop a
         </profile>
     </profiles>
 ```
+The addition parameter: <executor.param>-f</executor.param> is needed for Window10 as powershell needs -f flag in front of script file name to execute. 
+
 Where for Windows powershell pc2pi_win.ps1 is used
 '''
 echo "Actions on Rspberry pi to install new version: --->pidemo-@JAR.VERSION@.jar<---"
@@ -111,7 +113,8 @@ echo "   Start new pidemo..."
 ssh -i @LIN.KEY.PRIVATE@ pi@192.168.1.39 "@LINUX.PIDEMO.DIR@/startpidemo.sh @JAR.VERSION@"
 echo "PiDemo update of @JAR.VERSION@ Done."
 ```
-The process is a bit more complicated. For the scripts to be generic, the system specific values are kept in property file (build.properties) and substituted at run time in set of key place holders @key_value@ in the filename.org file copies. The first step is to copy/replace filename.sh.org file into filename.sh with the plugin:
+The parameters with @ @ around them are key-value substitution parameters e.g. @JAR.VERSION@. 
+The process is a bit more convoluted here. For the scripts to be generic, the system specific values are kept in property file (build.properties) and are substituted at run time in set of key place holders @key@ in the filename.org file copies. The first step is to copy/replace filename.sh.org into filename.sh with the plugin:
 ```
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -134,7 +137,7 @@ The process is a bit more complicated. For the scripts to be generic, the system
                 </executions>
             </plugin>
 ```
-Where ${script.to.execute} holds the name of pc2pi_win.ps1 or pc2pi_linux.sh, depending on operting system of the laptop.
+Where ${script.to.execute} holds the name of pc2pi_win.ps1 or pc2pi_linux.sh, depending on the operating system of the laptop. The second step is to substitute the @key@ with values in ${} kept in pom. 
 The following plugin will substitute, in the pc2pi_win.ps1 or in pc2pi_linux.sh, the key - values pairs:
 ```
             <plugin>
@@ -176,7 +179,7 @@ The following plugin will substitute, in the pc2pi_win.ps1 or in pc2pi_linux.sh,
                 </configuration>
             </plugin>
 ```
-After substitution the script file is executed by pom plugin:
+After the substitution the script file is executed by pom plugin:
 ```
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -197,6 +200,14 @@ After substitution the script file is executed by pom plugin:
             </plugin>
         </plugins>
 ```
-Both scripts (Windows ps1 and Linux sh) perform the same actions: stop the old pidemo process on Pi, cleanup old files, ssh copy new jar to Pi and start new pidemo process.
-After that the job is done.
+Both scripts (Windows ps1 and Linux sh) perform the same actions: 1. stop the old pidemo process on Pi, 2. cleanup old files, 3.ssh copy new jar to Pi and 4. start new pidemo process.
 
+Job is done. 
+To invoke the process from command line and build the jar:
+```
+$>mvn build
+```
+To build the jar and upload to Raspberry Pi:
+```
+$>mvn install
+```
