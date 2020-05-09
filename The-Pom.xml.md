@@ -147,4 +147,26 @@ The following plugin will substitute, in the pc2pi_win.ps1 or in pc2pi_linux.sh,
                 </configuration>
             </plugin>
 ```
+After substitution the script file is executed by pom plugin:
+```
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>1.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>install</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>${script.executor}</executable>
+                            <commandlineArgs>${executor.param} ${script.to.execute}</commandlineArgs>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+```
+
 
