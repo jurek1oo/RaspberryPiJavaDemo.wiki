@@ -14,15 +14,18 @@ lin.key.private=/media/veracrypt1/id_rsa_hp_jurek  (Linux laptop private key loc
 linux.pidemo.dir=/home/pi/pidemo (Raspberry Pi pidemo project directory)
 ```
 
-## 2. Pi  Directory Structure
+## 2. Raspberry Pi Directory Structure
 
-On your Pi create a project directory:
+On your Pi create a project directory, with sub directories:
 ```
 \home\pi\pidemo
 \home\pi\pidemo\dist
 \home\pi\pidemo\log
 ```
-Where main \home\pi\pidemo has the following scripts:
+The \home\pi\pidemo\dist has the jar executable file and log4j log4j2My.xml config file.
+The \home\pi\pidemo\log has the log4j log file pidemo.log.
+
+The main \home\pi\pidemo directory contains the following scripts:
 ```
 cleanupbefore.sh
   ----------------------------------------------------------
