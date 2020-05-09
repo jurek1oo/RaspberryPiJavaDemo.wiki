@@ -3,6 +3,12 @@
 ## 1. Pom.xml Overview
 
 The pom will compile the Java sources, create executable jar, connect to Pi and run ssh scripts on Pi to cleanup old project process and files on Pi, the pom.xml will download newly build jar and start it on Pi. It will do that on Windows laptop or Linux, depending on your laptop choice.
+The only thing you need to manually change in pom.xml is the version number of the jar artifact
+```
+ <jar.version>1.02</jar.version>
+```
+Every other your system specific property is in build.properties file.
+
 The compile and building executable jar is done with a standard plugin:
 ```
             <plugin>
