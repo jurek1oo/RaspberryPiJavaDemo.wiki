@@ -9,7 +9,7 @@ The only thing you need to manually change in pom.xml is the version number of t
 ```
 Every other, your system specific property, is in build.properties file.
 
-The compile and building executable jar is done with a standard plugin:
+The compile and build of the executable jar is done with a standard plugin:
 ```
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
