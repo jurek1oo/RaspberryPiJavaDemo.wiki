@@ -31,9 +31,32 @@ echo "Remove old /home/pi/pidemo/dist/pidemo-*.jar"
 rm -rf /home/pi/pidemo/dist/pidemo-*.jar
 echo "Remove old /home/pi/pidemo/log/pidemo.log."
 rm -rf /home/pi/pidemo/log/pidemo.log
-  --------------------------------------------------
+  ----------------------------------------------------------
 killprocess.sh
+  ----------------------------------------------------------
+#!/bin/bash
+if [ -z "$1" ]
+then
+  read -p "Enter process name : " process_name
+else
+  process_name=$1
+fi
+if ps -ef | grep -v grep | grep -v killprocess.sh | grep $process_name
+then
+   ps -ef | grep -v grep | grep -v killprocess.sh | grep $process_name  | awk '{print $2}' | xargs kill -9 $2 ;
+   echo "Is still running: ";
+   ps -ef | grep -v grep | grep -v killprocess.sh | grep $process_name;
+else
+   echo "Nothing to kill.";
+fi
+  ----------------------------------------------------------
 startpidemo.sh
+  ----------------------------------------------------------
+#!/bin/bash
+export distdir=/home/pi/pidemo/dist
+echo "   Start PiDemo process..."
+/usr/bin/java -Dlog4j.configurationFile="$distdir/log4j2My.xml" -cp $distdir/pidemo-$1.jar inventionsource.com.au.pidemo.PiDemo
+  ----------------------------------------------------------
 ```
 The cleanupbefore.sh removes old jar and log file. killprocess.sh will terminate all pidemo processes on Pi.
 startpidemo.sh will start new pidemo process from a freshly downloaded jar. 
