@@ -105,5 +105,6 @@ The process is a bit more complicated. For the scripts to be generic, the system
                 </executions>
             </plugin>
 ```
+Where ${script.to.execute} holds the name of pc2pi_win.ps1 or pc2pi_linux.sh, depending on operting system of the laptop.
 
 
