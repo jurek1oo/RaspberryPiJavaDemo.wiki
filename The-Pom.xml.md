@@ -7,7 +7,7 @@ The only thing you need to manually change in pom.xml is the version number of t
 ```
  <jar.version>1.02</jar.version>
 ```
-Every other your system specific property is in build.properties file.
+Every other, your system specific property, is in build.properties file.
 
 The compile and building executable jar is done with a standard plugin:
 ```
