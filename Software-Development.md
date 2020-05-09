@@ -25,6 +25,13 @@ On your Pi create a project directory:
 Where main \home\pi\pidemo has the following scripts:
 ```
 cleanupbefore.sh
+  ----------------------------------------------------------
+#!/bin/bash
+echo "Remove old /home/pi/pidemo/dist/pidemo-*.jar"
+rm -rf /home/pi/pidemo/dist/pidemo-*.jar
+echo "Remove old /home/pi/pidemo/log/pidemo.log."
+rm -rf /home/pi/pidemo/log/pidemo.log
+  --------------------------------------------------
 killprocess.sh
 startpidemo.sh
 ```
