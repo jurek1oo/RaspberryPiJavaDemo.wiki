@@ -25,4 +25,85 @@ The pom is using plugin to read [build.properties](build-properties) file to fin
                 </executions>
             </plugin>
 ```
+The following pom plugin is detecting the type of system you use on the laptop and selects correct operating system script to run.
+```
+    <profiles>
+        <profile>
+            <id>Windows</id>
+            <activation>
+                <os>
+                    <family>Windows</family>
+                </os>
+            </activation>
+            <properties>
+                <script.executor>powershell.exe</script.executor>
+                <script.to.execute>pc2pi_win.ps1</script.to.execute>
+                <executor.param>-f</executor.param>
+            </properties>
+        </profile>
+        <profile>
+            <id>unix</id>
+            <activation>
+                <os>
+                    <family>unix</family>
+                </os>
+            </activation>
+            <properties>
+                <script.executor>bash</script.executor>
+                <script.to.execute>pc2pi_linux.sh</script.to.execute>
+                <executor.param></executor.param>
+            </properties>
+        </profile>
+    </profiles>
+```
+Where for Windows powershell pc2pi_win.ps1 is used
+'''
+echo "Actions on Rspberry pi to install new version: --->pidemo-@JAR.VERSION@.jar<---"
+echo "   Kill pidemo process..."
+ssh -i @WIN.KEY.PRIVATE@ pi@192.168.1.39 "@LINUX.PIDEMO.DIR@/killprocess.sh pidemo"
+echo "   Clean up old files..."
+ssh -i @WIN.KEY.PRIVATE@ pi@192.168.1.39 "@LINUX.PIDEMO.DIR@/cleanupbefore.sh"
+echo "   SCP new pidemo-@JAR.VERSION@.jar from @BASEDIR@/target/ to @LINUX.PIDEMO.DIR@/dist/..."
+scp -C -i @WIN.KEY.PRIVATE@  -r @BASEDIR@/target/pidemo-@JAR.VERSION@.jar pi@192.168.1.39:@LINUX.PIDEMO.DIR@/dist/pidemo-@JAR.VERSION@.jar
+echo "   Start new pidemo..."
+ssh -i @WIN.KEY.PRIVATE@ pi@192.168.1.39 "@LINUX.PIDEMO.DIR@/startpidemo.sh @JAR.VERSION@"
+echo "PiDemo update of @JAR.VERSION@ Done."
+'''
+In case of Linux, pc2pi_linux.sh is used:
+```
+echo "Actions on Rspberry pi to install new version: ---> pidemo-@JAR.VERSION@.jar<---"
+echo "   Kill pidemo process..."
+ssh -i @LIN.KEY.PRIVATE@ pi@192.168.1.39 "@LINUX.PIDEMO.DIR@/killprocess.sh pidemo"
+echo "   Clean up old files..."
+ssh -i @LIN.KEY.PRIVATE@ pi@192.168.1.39 "@LINUX.PIDEMO.DIR@/cleanupbefore.sh"
+echo "   Copy new pidemo-@JAR.VERSION@.jar from target/ to @LINUX.PIDEMO.DIR@/dist/..."
+scp -C -i @LIN.KEY.PRIVATE@ -r @BASEDIR@/target/pidemo-@JAR.VERSION@.jar pi@192.168.1.39:@LINUX.PIDEMO.DIR@/dist/pidemo-@JAR.VERSION@.jar
+echo "   Start new pidemo..."
+ssh -i @LIN.KEY.PRIVATE@ pi@192.168.1.39 "@LINUX.PIDEMO.DIR@/startpidemo.sh @JAR.VERSION@"
+echo "PiDemo update of @JAR.VERSION@ Done."
+```
+The process is a bit more complicated. For the scripts to be generic, the system specific values are kept in property file (build.properties) and substituted at run time in set of key place holders @key_value@ in the filename.org file copies. The first step is to copy/replace filename.sh.org file into filename.sh with the plugin:
+```
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>1.7</version>
+                <executions>
+                    <execution>
+                        <id>copy</id>
+                        <phase>verify</phase>
+                        <configuration>
+                            <target name="copy and rename file ${script.to.execute}.org">
+                                <copy overwrite="true" file="${basedir}/${script.to.execute}.org"
+                                                       tofile="${basedir}/${script.to.execute}" />
+                            </target>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+```
+
 
