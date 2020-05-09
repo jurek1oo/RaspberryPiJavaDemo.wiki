@@ -3,7 +3,30 @@
 ## 1. Pom.xml Overview
 
 The pom will compile the Java sources, create executable jar, connect to Pi and run ssh scripts on Pi to cleanup old project process and files on Pi, the pom.xml will download newly build jar and start it on Pi. It will do that on Windows laptop or Linux, depending on your laptop choice.
-
+The compile and building executable jar is done with a standard plugin:
+```
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.0.0</version>
+                <configuration>
+                    <transformers>
+                        <transformer
+                                implementation= "org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                            <mainClass>inventionsource.com.au.pidemo.PiDemo</mainClass>
+                        </transformer>
+                    </transformers>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+```
 The pom is using plugin to read [build.properties](build-properties) file to find your system specific properties. The ${basedir} is your pidemo project directory name.
 ```
             <plugin>
@@ -168,5 +191,6 @@ After substitution the script file is executed by pom plugin:
             </plugin>
         </plugins>
 ```
-
+Both scripts (Windows ps1 and Linux sh) perform the same actions: stop the old pidemo process on Pi, cleanup old files, ssh copy new jar to Pi and start new pidemo process.
+After that the job is done.
 
