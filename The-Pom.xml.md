@@ -106,5 +106,45 @@ The process is a bit more complicated. For the scripts to be generic, the system
             </plugin>
 ```
 Where ${script.to.execute} holds the name of pc2pi_win.ps1 or pc2pi_linux.sh, depending on operting system of the laptop.
-
+The following plugin will substitute, in the pc2pi_win.ps1 or in pc2pi_linux.sh, the key - values pairs:
+```
+            <plugin>
+                <groupId>com.google.code.maven-replacer-plugin</groupId>
+                <artifactId>maven-replacer-plugin</artifactId>
+                <version>1.3.5</version>
+                <executions>
+                    <execution>
+                        <id>replaceTokens</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>replace</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <file>${script.to.execute}</file>
+                    <replacements>
+                        <replacement>
+                            <token>@JAR.VERSION@</token>
+                            <value>${jar.version}</value>
+                        </replacement>
+                        <replacement>
+                            <token>@LINUX.PIDEMO.DIR@</token>
+                            <value>${linux.pidemo.dir}</value>
+                        </replacement><replacement>
+                            <token>@BASEDIR@</token>
+                            <value>${escapedProject.basedir}</value>
+                        </replacement>
+                        <replacement>
+                            <token>@WIN.KEY.PRIVATE@</token>
+                            <value>${win.key.private}</value>
+                        </replacement>
+                        <replacement>
+                            <token>@LIN.KEY.PRIVATE@</token>
+                            <value>${lin.key.private}</value>
+                        </replacement>
+                    </replacements>
+                </configuration>
+            </plugin>
+```
 
