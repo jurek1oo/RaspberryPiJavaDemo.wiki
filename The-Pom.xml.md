@@ -87,8 +87,8 @@ The following pom plugin is detecting the type of operating system your laptop u
 ```
 The addition parameter: <executor.param>-f</executor.param> is needed for Window10 as powershell needs -f flag in front of script file name to execute. 
 
-Where for Windows powershell pc2pi_win.ps1 is used
-'''
+Where for Windows powershell pc2pi_win.ps1 is used:
+```
 echo "Actions on Rspberry pi to install new version: --->pidemo-@JAR.VERSION@.jar<---"
 echo "   Kill pidemo process..."
 ssh -i @WIN.KEY.PRIVATE@ pi@192.168.1.39 "@LINUX.PIDEMO.DIR@/killprocess.sh pidemo"
@@ -99,7 +99,7 @@ scp -C -i @WIN.KEY.PRIVATE@  -r @BASEDIR@/target/pidemo-@JAR.VERSION@.jar pi@192
 echo "   Start new pidemo..."
 ssh -i @WIN.KEY.PRIVATE@ pi@192.168.1.39 "@LINUX.PIDEMO.DIR@/startpidemo.sh @JAR.VERSION@"
 echo "PiDemo update of @JAR.VERSION@ Done."
-'''
+```
 In case of Linux, pc2pi_linux.sh is used:
 ```
 echo "Actions on Rspberry pi to install new version: ---> pidemo-@JAR.VERSION@.jar<---"
