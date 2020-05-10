@@ -6,5 +6,8 @@
 * Get feedback from users along the way.
 
 
+Good luck, Jurek 2020-May Phuket Thailand
 
+If you come across any issues, let me know:
+jurek@inventionsource.com.au
 
