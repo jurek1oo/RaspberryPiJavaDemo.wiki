@@ -67,9 +67,10 @@ startpidemo.sh will start new pidemo process from a freshly downloaded jar.
 Copy those scripts from the laptop project/script directory to pidemo directory on Pi.
 
 
-## 3. The Core.
-The core of the whole development process is maven pom.xml file in root of the project directory on your laptop.
-If you understand how the pom operates, you got it all. You use your IDE to edit the Java files and it's instant compile. You can use IDE to start maven as well. The bottom line is, you need to understand the [pom.xml](The Pom.xml) structure and functions.
+## 3. The Development Core.
+The core of the whole development process is maven pom.xml file, in the root of the project directory of your laptop.
+
+If you understand how the pom operates, you got it all. You use your IDE to edit/instant compile the Java files. You can use IDE to start maven as well. The bottom line is, you need to understand the [pom.xml](The-Pom.xml) structure and functions.
 
 ## 3. Giving It A Go.
 Once you have setup the public/private rsa keys between your laptop and Raspberry Pi, and configured Pi directories and files, you are ready to try the whole system.
@@ -87,8 +88,9 @@ Default locale: en_US, platform encoding: UTF-8
 OS name: "linux", version: "5.3.0-51-generic", arch: "amd64", family: "unix"
 ```
 If you do not have maven on your laptop, you need to install it.
-Windows 10 - 
-Ubuntu - 
+Windows 10 - http://techieroop.com/how-to-install-maven-on-windows-10/
+Ubuntu - https://linuxize.com/post/how-to-install-apache-maven-on-ubuntu-18-04/
+
 Now try the whole lot:
 ```
 $> mvn install
