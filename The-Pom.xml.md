@@ -3,13 +3,16 @@
 ## 1. Pom.xml Overview
 
 The pom will compile the Java sources, create executable jar, connect to Pi and run ssh scripts on Pi to cleanup old project process and files on Pi, the pom.xml will download newly build jar and start it on Pi. It will do that on Windows laptop or Linux, depending on your laptop choice.
-The only thing you need to manually change in pom.xml is the version number of the jar artifact
+The only thing you need to manually change in pom.xml is the version number of the project version 
 ```
- <jar.version>1.02</jar.version>
+ <jar.version>1.3-${timestamp}</jar.version>
 ```
-Every other, your system specific property, is in [build.properties](build.properties) file.
+The timestamp is included for the build uniqueness.
 
-The compile and build of the executable jar is done with a standard plugin:
+Your system specific properties, are kept in [build.properties](build.properties) file.
+
+## 2. The Compile and Build
+The executable jar is build with a standard plugin:
 ```
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -33,7 +36,8 @@ The compile and build of the executable jar is done with a standard plugin:
                 </executions>
             </plugin>
 ```
-The pom is using the following plugin to read [build.properties](build-properties) file to find your system specific properties. The ${basedir} is your pidemo project directory name, where the pom.xml file is.
+## 2. The Read of Property file.
+The following plugin reads the [build.properties](build-properties) file, to find out your system specific properties. The ${basedir} is your pidemo project directory name, where the pom.xml file is.
 ```
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
