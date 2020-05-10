@@ -6,15 +6,9 @@ Clone the github's https://github.com/jurek1oo/RaspberryPiJavaDemo repo into the
 
 In IDE refresh the project pom.xml and reload the dependencies. 
 
-In the project root directory, copy the build.properties.example to build.properties. Open build.properties and change the key values to your system parameters:
-```
-# (win laptop private key location)
-win.key.private=C:\Users\jurek\.ssh\id_rsa_jurek 
-#(Linux laptop private key location)
-lin.key.private=/media/veracrypt1/id_rsa_hp_jurek  
-# (Raspberry Pi pidemo project directory)
-linux.pidemo.dir=/home/pi/pidemo 
-```
+In the project root directory, copy the build.properties.example to build.properties. 
+Open [build.properties](III.-Build.properties) and change the key values to your system parameters:
+
 ## 2. Raspberry Pi Directory Structure
 
 Ssh to your Raspberry Pi as pi user, without the password, using RSA private keys on your laptop. On Pi create a project directory, with sub directories:
