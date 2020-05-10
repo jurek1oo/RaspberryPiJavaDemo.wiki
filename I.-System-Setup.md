@@ -62,4 +62,4 @@ If you have Windows laptop, you can enable ssh agent. You do not need WinSCP, as
 ## 2. Conclusion
 
 If all is well, you should have by now laptop connected to your Pi, using ssh and no need for password login.
-If this is the case, read on next Chapter [Software Development](software-development)
+If this is the case, read on next Chapter [Software Development](II.-Software-Development)
