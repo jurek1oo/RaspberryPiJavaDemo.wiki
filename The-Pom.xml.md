@@ -11,7 +11,7 @@ The timestamp is included for the each build uniqueness. If you use git or svn y
 
 Your system specific properties, are kept in [build.properties](build.properties) file.
 
-## 2. The Compile and Build
+## 2. Compile and Build
 The executable jar is build with a standard plugin:
 ```
             <plugin>
@@ -36,7 +36,7 @@ The executable jar is build with a standard plugin:
                 </executions>
             </plugin>
 ```
-## 3. The Read of Property file.
+## 3. Read the Property file.
 The following plugin reads the [build.properties](build-properties) file, to find out your system specific properties. The ${basedir} is your pidemo project directory name, where the pom.xml file is.
 ```
             <plugin>
@@ -58,7 +58,7 @@ The following plugin reads the [build.properties](build-properties) file, to fin
                 </executions>
             </plugin>
 ```
-## 4. Laptop Operating System Detection.
+## 4. Detect Laptop Operating System.
 The following pom plugin is detecting the type of operating system your laptop use and selects the correct script to run.
 ```
     <profiles>
@@ -118,7 +118,7 @@ echo "   Start new pidemo..."
 ssh -i @LIN.KEY.PRIVATE@ pi@192.168.1.39 "@LINUX.PIDEMO.DIR@/startpidemo.sh @JAR.VERSION@"
 echo "PiDemo update of @JAR.VERSION@ Done."
 ```
-## 5. Parameter Value Substitution.
+## 5. Substitute Parameter Key-Values.
 The parameters with @ @ around them are key-value substitution parameters e.g. @JAR.VERSION@. 
 The process is a bit more convoluted here. For the scripts to be generic, the system specific values are kept in property file (build.properties) and are substituted at run time in set of key place holders @key@ in the filename.org file copies. 
 ### 5.1 Copy/replace Filename.sh.org Into Filename.sh.
@@ -146,7 +146,7 @@ The first step is to copy/replace filename.sh.org into filename.sh with the plug
             </plugin>
 ```
 Where ${script.to.execute} holds the name of pc2pi_win.ps1 or pc2pi_linux.sh, depending on the operating system of the laptop. 
-### 5.2  Substitution
+### 5.2  Substitute
 The second step is to substitute the @key@ with values in ${} kept in pom. 
 The following plugin will substitute, in the pc2pi_win.ps1 or in pc2pi_linux.sh, the key - values pairs:
 ```
@@ -189,7 +189,7 @@ The following plugin will substitute, in the pc2pi_win.ps1 or in pc2pi_linux.sh,
                 </configuration>
             </plugin>
 ```
-### 5.3 Script Execution 
+### 5.3 Execute Script 
 After the substitution the script file is executed by pom plugin:
 ```
             <plugin>
