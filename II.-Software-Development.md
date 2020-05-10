@@ -248,10 +248,8 @@ INFO  | 2020-05-10 11:06:38 | [main] pidemo.PiDemo (PiDemo.java:75) - addListene
 ```
 The last bit, after 'Start new pidemo...' is the pidemo process output, running on Raspberry Pi. This is the log4j console output, the same you see in log file /home/pi/pidemo/log/pidemo.log
 
-Good luck, Jurek 2020-May Phuket Thailand
+To understand what the pom is doing go to next chapter: [The Pom.xml](IV.-The-Pom.xml).
 
-With any issues let me know:
-jurek@inventionsource.com.au
 
 
 
