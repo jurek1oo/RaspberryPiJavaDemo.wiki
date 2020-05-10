@@ -1,4 +1,4 @@
-# Raspberry Pi Java Demo Project
+# Raspberry Pi Java Development Project
 
 ## The Plan
 * In Agile way, make the plan as you go;)
