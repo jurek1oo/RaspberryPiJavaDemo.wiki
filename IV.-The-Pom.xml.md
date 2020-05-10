@@ -9,7 +9,7 @@ The only thing you need to manually change in pom.xml is the version number of t
 ```
 The timestamp is included for the each build uniqueness. If you use git or svn you can use your version control number and [buildnumber-maven-plugin](https://www.mojohaus.org/buildnumber-maven-plugin/usage.html).
 
-Your system specific properties, are kept in [build.properties](build.properties) file.
+Your system specific properties, are kept in [build.properties](build.properties) file. The following points explain main components and pom functions. Your pom.xml is located in root of the project directory on your laptop.
 
 ## 2. Compile and Build
 The executable jar is build with a standard plugin:
