@@ -7,13 +7,14 @@ Clone the github's https://github.com/jurek1oo/RaspberryPiJavaDemo repo into the
 Refresh the project pom.xml and reload the dependencies. 
 
 Copy the build.properties.example to build.properties. Open build.properties and change the key values to your system parameters:
-
 ```
-win.key.private=C:\Users\jurek\.ssh\id_rsa_jurek (win laptop private key location)
-lin.key.private=/media/veracrypt1/id_rsa_hp_jurek  (Linux laptop private key location)
-linux.pidemo.dir=/home/pi/pidemo (Raspberry Pi pidemo project directory)
+# (win laptop private key location)
+win.key.private=C:\Users\jurek\.ssh\id_rsa_jurek 
+#(Linux laptop private key location)
+lin.key.private=/media/veracrypt1/id_rsa_hp_jurek  
+# (Raspberry Pi pidemo project directory)
+linux.pidemo.dir=/home/pi/pidemo 
 ```
-
 ## 2. Raspberry Pi Directory Structure
 
 On your Pi create a project directory, with sub directories:
