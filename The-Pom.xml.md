@@ -36,7 +36,7 @@ The executable jar is build with a standard plugin:
                 </executions>
             </plugin>
 ```
-## 2. The Read of Property file.
+## 3. The Read of Property file.
 The following plugin reads the [build.properties](build-properties) file, to find out your system specific properties. The ${basedir} is your pidemo project directory name, where the pom.xml file is.
 ```
             <plugin>
@@ -58,6 +58,7 @@ The following plugin reads the [build.properties](build-properties) file, to fin
                 </executions>
             </plugin>
 ```
+## 4. Laptop Operating System Detection.
 The following pom plugin is detecting the type of operating system your laptop use and selects the correct script to run.
 ```
     <profiles>
@@ -117,8 +118,11 @@ echo "   Start new pidemo..."
 ssh -i @LIN.KEY.PRIVATE@ pi@192.168.1.39 "@LINUX.PIDEMO.DIR@/startpidemo.sh @JAR.VERSION@"
 echo "PiDemo update of @JAR.VERSION@ Done."
 ```
+## 4. Parameter Value Substitution.
 The parameters with @ @ around them are key-value substitution parameters e.g. @JAR.VERSION@. 
-The process is a bit more convoluted here. For the scripts to be generic, the system specific values are kept in property file (build.properties) and are substituted at run time in set of key place holders @key@ in the filename.org file copies. The first step is to copy/replace filename.sh.org into filename.sh with the plugin:
+The process is a bit more convoluted here. For the scripts to be generic, the system specific values are kept in property file (build.properties) and are substituted at run time in set of key place holders @key@ in the filename.org file copies. 
+## 4.1 Copy/replace Filename.sh.org Into Filename.sh.
+The first step is to copy/replace filename.sh.org into filename.sh with the plugin:
 ```
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -141,7 +145,9 @@ The process is a bit more convoluted here. For the scripts to be generic, the sy
                 </executions>
             </plugin>
 ```
-Where ${script.to.execute} holds the name of pc2pi_win.ps1 or pc2pi_linux.sh, depending on the operating system of the laptop. The second step is to substitute the @key@ with values in ${} kept in pom. 
+Where ${script.to.execute} holds the name of pc2pi_win.ps1 or pc2pi_linux.sh, depending on the operating system of the laptop. 
+## 4.2  Substitution
+The second step is to substitute the @key@ with values in ${} kept in pom. 
 The following plugin will substitute, in the pc2pi_win.ps1 or in pc2pi_linux.sh, the key - values pairs:
 ```
             <plugin>
@@ -183,6 +189,7 @@ The following plugin will substitute, in the pc2pi_win.ps1 or in pc2pi_linux.sh,
                 </configuration>
             </plugin>
 ```
+## 4.3 Script Execution 
 After the substitution the script file is executed by pom plugin:
 ```
             <plugin>
@@ -206,12 +213,12 @@ After the substitution the script file is executed by pom plugin:
 ```
 Both scripts (Windows ps1 and Linux sh) perform the same actions: 1. stop the old pidemo process on Pi, 2. cleanup old files, 3.ssh copy new jar to Pi and 4. start new pidemo process.
 
-Job is done. 
-To invoke the process from command line and build the jar:
+## 5 Job Done. 
+To invoke the compile/build process from command line:
 ```
 $>mvn build
 ```
-To build the jar and upload to Raspberry Pi:
+To build and upload the jar to Raspberry Pi:
 ```
 $>mvn install
 ```
