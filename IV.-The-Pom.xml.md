@@ -2,14 +2,16 @@
 
 ## 1. Pom.xml Overview
 
-The pom will compile the Java sources, will build executable jar, will connect to Pi and run ssh scripts on Pi. Script to stop old pidemo process, the cleanup script of old project files. The pom will then download newly build jar and start pidemo process on Pi. It will do that on Windows or Linux laptop, depending on your operating system choice.
+The pom will compile the Java sources, will build executable jar, will connect to Pi and run ssh scripts on Pi. Script to stop old pidemo process, the cleanup script of old project files. The pom will then download newly build jar and start pidemo process script on Pi. It will do that from Windows or Linux laptop, depending on your operating system choice.
 The only thing you need to manually change in pom.xml is the version number of the project: 
 ```
  <jar.version>1.3-${timestamp}</jar.version>
 ```
-The timestamp is included for the each build uniqueness. If you use git or svn you can use your version control number and [buildnumber-maven-plugin](https://www.mojohaus.org/buildnumber-maven-plugin/usage.html).
+The timestamp is included to ensure the each build uniqueness. If you use git or svn you can use your version control number with [buildnumber-maven-plugin](https://www.mojohaus.org/buildnumber-maven-plugin/usage.html).
 
-Your system specific properties, are kept in [build.properties](build.properties) file. The following points explain main components and pom functions. Your pom.xml is located in root of the project directory on your laptop.
+All your system specific properties, are kept in [build.properties](build.properties) file. There is no need to modify any of the scripts (sh) or the pom.xml. 
+
+The following points explain main components and pom functions. You find your pom.xml in the root of the project directory on your laptop.
 
 ## 2. Compile and Build
 The executable jar is build with a standard plugin:
@@ -214,11 +216,7 @@ After the substitution the script file is executed by pom plugin:
 Both scripts (Windows ps1 and Linux sh) perform the same actions: 1. stop the old pidemo process on Pi, 2. cleanup old files, 3.ssh copy new jar to Pi and 4. start new pidemo process.
 
 ## 6 Job Done. 
-To invoke the compile/build process from command line:
-```
-$>mvn build
-```
-To build and upload the jar to Raspberry Pi:
+On your laptop change to pidemo project root directory. Open a system terminal. Invoke from command line:
 ```
 $>mvn install
 ```
