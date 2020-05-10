@@ -71,9 +71,9 @@ The cleanupbefore.sh removes old jar and log file. killprocess.sh will terminate
 startpidemo.sh will start new pidemo process from a freshly downloaded jar. 
 
 ## 3. The Development Core.
-The core of the whole development process is maven pom.xml file, in the root of the project directory of your laptop.
+The core of the whole development process is maven [pom.xml](IV.-The-Pom.xml) file, in the root of the project directory of your laptop.
 
-If you understand how the pom operates, you got it all. You use your IDE to edit/instant compile the Java files. You can use IDE to start maven as well. The bottom line is, you need to understand the [pom.xml](The-Pom.xml) structure and functions.
+If you understand how the pom operates, you got it all. You use your IDE to edit/instant compile the Java files. You can use IDE to start maven as well. The bottom line is, you need to understand the [pom.xml](IV.-The-Pom.xml) structure and functions.
 
 ## 3. Giving It A Go.
 Once you have setup the public/private rsa keys between your laptop and Raspberry Pi, and configured Pi directories and files, you are ready to try the whole system.
