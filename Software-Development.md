@@ -70,7 +70,7 @@ Copy those scripts from the laptop project/script directory to pidemo directory 
 Once you have setup the public/private rsa keys between your laptop and Raspberry Pi, and configured Pi directories and files, you are ready to try the whole system.
 
 I would open a terminal on your laptop and check your maven:
-'''
+```
 $>mvn -version
 ```
 I got this response:
