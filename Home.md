@@ -2,12 +2,9 @@
 
 ## The Plan
 * In Agile way, make the plan as you go;)
-* Show a new Raspberry Pi user how to develop software in easy way, on a laptop and execute it on the Pi.
+* Show Raspberry Pi user how to develop Java software in an easy way, on user's laptop (Windows or Linux) and execute the code on the Pi.
 * Get feedback from users along the way.
 
-
-## [System Setup](System-Setup)
- - What you need to run the software.
 
 
 
