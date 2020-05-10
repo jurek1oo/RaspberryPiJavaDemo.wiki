@@ -2,12 +2,12 @@
 
 ## 1. Pom.xml Overview
 
-The pom will compile the Java sources, create executable jar, connect to Pi and run ssh scripts on Pi to cleanup old project process and files on Pi, the pom.xml will download newly build jar and start it on Pi. It will do that on Windows laptop or Linux, depending on your laptop choice.
-The only thing you need to manually change in pom.xml is the version number of the project version 
+The pom will compile the Java sources, will build executable jar, will connect to Pi and run ssh scripts on Pi. Script to stop old pidemo process, the cleanup script of old project files. The pom will then download newly build jar and start pidemo process on Pi. It will do that on Windows or Linux laptop, depending on your operating system choice.
+The only thing you need to manually change in pom.xml is the version number of the project: 
 ```
  <jar.version>1.3-${timestamp}</jar.version>
 ```
-The timestamp is included for the build uniqueness.
+The timestamp is included for the each build uniqueness. If you use git or svn you can use your version control number and [buildnumber-maven-plugin](https://www.mojohaus.org/buildnumber-maven-plugin/usage.html).
 
 Your system specific properties, are kept in [build.properties](build.properties) file.
 
