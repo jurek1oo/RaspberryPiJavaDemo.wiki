@@ -66,6 +66,11 @@ The cleanupbefore.sh removes old jar and log file. killprocess.sh will terminate
 startpidemo.sh will start new pidemo process from a freshly downloaded jar. 
 Copy those scripts from the laptop project/script directory to pidemo directory on Pi.
 
+
+## 3. The Core.
+The core of the whole development process is maven pom.xml file in root of the project directory on your laptop.
+If you understand how the pom operates, you got it all. You use your IDE to edit the Java files and it's instant compile. You can use IDE to start maven as well. The bottom line is, you need to understand the [pom.xml](pom.xml) structure and functions.
+
 ## 3. Giving It A Go.
 Once you have setup the public/private rsa keys between your laptop and Raspberry Pi, and configured Pi directories and files, you are ready to try the whole system.
 
