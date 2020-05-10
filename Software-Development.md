@@ -19,15 +19,25 @@ linux.pidemo.dir=/home/pi/pidemo
 
 Ssh to your Raspberry Pi as pi user, without the password, using RSA private keys on your laptop. On Pi create a project directory, with sub directories:
 ```
-\home\pi\pidemo
-\home\pi\pidemo\dist
-\home\pi\pidemo\log
+/home/pi/pidemo
+/home/pi/pidemo/dist
+/home/pi/pidemo/log
 ```
-The \home\pi\pidemo\dist has the jar executable file and log4j log4j2My.xml config file.
-The jar file will be copied from the laptop by pom.xml. You need to copy log4j2My.xml file manually to Pi \home\pi\pidemo\dist directory. Change log level of log location in log4j2My.xml, if needed.
-By default, the log file pidemo.log is written do \home\pi\pidemo\log directory.
+```
+/home/pi/pidemo/cleanupbefore.sh
+/home/pi/pidemo/killprocess.sh
+/home/pi/pidemo/startpidemo.sh
+/home/pi/pidemo/dist/pidemo-1.04-20200510_04_06.jar
+/home/pi/pidemo/dist/log4j2My.xml
+/home/pi/pidemo/log/pidemo.log
+```
+Manually you need to copy from laptop to Pi the three script files, and log4j2My.xml file. Other files will be created by pom.
 
-The main \home\pi\pidemo directory contains the following scripts, you do not need to change them. You need to copy them manually from your laptop project/script directory:
+Copy those scripts from the laptop project/script directory to /home/pi/pidemo directory on Pi.
+
+You can change log level and log location in log4j2My.xml. By default, the log file pidemo.log is written do \home\pi\pidemo\log directory.
+
+The main \home\pi\pidemo directory contains the following scripts. You do not need to modify scripts. 
 ```
 cleanupbefore.sh
   ----------------------------------------------------------
@@ -65,8 +75,6 @@ echo "   Start PiDemo process..."
 ```
 The cleanupbefore.sh removes old jar and log file. killprocess.sh will terminate all pidemo processes on Pi.
 startpidemo.sh will start new pidemo process from a freshly downloaded jar. 
-Copy those scripts from the laptop project/script directory to pidemo directory on Pi.
-
 
 ## 3. The Development Core.
 The core of the whole development process is maven pom.xml file, in the root of the project directory of your laptop.
